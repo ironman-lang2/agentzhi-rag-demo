@@ -1,0 +1,15 @@
+tishen.de5.net {
+    # Caddy 自动申请 HTTPS（Let's Encrypt）
+    # 前端静态文件
+    root * /Users/liyingzhi/WorkBuddy/20260422103034/agenttingdemo/frontend
+    file_server
+
+    # API 反向代理到 FastAPI 后端
+    reverse_proxy /api/* localhost:8765 {
+        header_up Host {host}
+        header_up X-Real-IP {remote_host}
+        transport http {
+            response_header_timeout 120s
+        }
+    }
+}
